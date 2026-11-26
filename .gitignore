@@ -1,0 +1,34 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Various IDEs and Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+**/*~
+
+# Mac OSX temporary files
+.DS_Store
+**/.DS_Store
+
+# icp-cli temporary files (build artifacts, local mappings).
+# .icp/data/ is committed: it holds mainnet canister ID mappings.
+.icp/cache/
+
+# legacy dfx leftovers
+.dfx/
+
+# rust
+target/
+release-artifacts/
+
+# frontend code
+node_modules/
+dist/
+
+# e2e tests
+test-results/
+playwright-report/
+
+# reviews
+/reviews
+.claude
+PLAN.md

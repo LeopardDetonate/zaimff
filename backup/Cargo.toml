@@ -1,0 +1,15 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "backup"
+version = "0.2.20"
+authors = []
+edition = "2018"
+
+[dependencies]
+candid = "0.10.13"
+ic-agent = "0.39.3"
+tokio = { version = "1", features = ["full"] }
+futures = "0.3.31"
+
+[workspace]
+exclude = ["taggr/backup"]

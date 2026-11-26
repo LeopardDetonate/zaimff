@@ -1,0 +1,35 @@
+// 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+import { waitForUILoading } from "./helpers";
+import { test, expect } from "@playwright/test";
+
+test("Sanity check", async ({ page }) => {
+    await page.goto("/");
+    await waitForUILoading(page);
+
+    await expect(
+        page.getByRole("heading", { name: "WELCOME ABOARD" }),
+    ).toBeVisible();
+    await expect(page).toHaveTitle(/taggr/i);
+    await expect(
+        page.getByText("Decentralised publishing and communication."),
+    ).toBeVisible();
+});
+
+test("Important links work", async ({ page }) => {
+    await page.goto("/");
+    await waitForUILoading(page);
+
+    await page.getByRole("link", { name: "WHITE PAPER" }).click();
+    await expect(
+        page.getByRole("heading", { name: "WHITE PAPER" }),
+    ).toBeVisible();
+    await expect(
+        page.getByRole("heading", { name: "Stalwarts" }),
+    ).toBeVisible();
+    await page.goBack();
+
+    await page.getByRole("link", { name: "DASHBOARD" }).click();
+    await expect(page.getByText("LAST UPGRADE")).toBeVisible();
+    await page.goBack();
+    await expect(page).toHaveTitle(/taggr/i);
+});

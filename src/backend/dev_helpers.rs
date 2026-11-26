@@ -1,0 +1,134 @@
+// 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+//! Dev methods used for testing only.
+
+use super::*;
+use crate::env::post::Post;
+use crate::env::token::mint;
+use crate::env::user::UserId;
+use ic_cdk_macros::{query, update};
+use serde_bytes::ByteBuf;
+
+#[update]
+async fn reset(canister_id: String) {
+    STATE.with(|cell| {
+        let mut state: State = Default::default();
+        state.init();
+        state.domains.insert(
+            format!("{canister_id}.localhost"),
+            crate::domains::DomainConfig::default(),
+        );
+        state.memory.init();
+        state.auction.amount = CONFIG.weekly_auction_size_tokens_min;
+        state.auction.last_auction_price_e8s = 15000000;
+        cell.replace(state);
+    });
+    let old_xdr_rate = State::get_xdr_rate();
+    State::fetch_xdr_rate().await;
+    let new_xdr_rate = State::get_xdr_rate();
+    // Check that fetching of the rate worked.
+    assert_ne!(old_xdr_rate, new_xdr_rate);
+    State::reset_xdr_rate_for_testing();
+}
+
+#[update]
+// This method needs to be triggered to test an upgrade locally.
+async fn chores() {
+    State::chores(time()).await;
+}
+
+#[update]
+async fn weekly_chores() {
+    State::weekly_chores(time()).await;
+}
+
+#[query]
+async fn check() {
+    read(|state| {
+        let last_id = state.next_post_id.saturating_sub(1);
+        let sum = (0..=last_id)
+            .filter_map(|id| Post::get(state, &id))
+            .map(|post| post.id)
+            .sum::<u64>();
+        assert_eq!(sum, (last_id.pow(2) + last_id) / 2);
+    });
+}
+
+#[update]
+fn replace_user_principal(principal: Principal, user_id: UserId) {
+    mutate(|state| {
+        use crate::token::Account;
+        state.principals.insert(principal, user_id);
+        let user_principal = state.principal_to_user(principal).unwrap().principal;
+        let balance = state
+            .balances
+            .remove(&Account {
+                owner: user_principal,
+                subaccount: None,
+            })
+            .unwrap();
+        state.balances.insert(
+            Account {
+                owner: principal,
+                subaccount: None,
+            },
+            balance,
+        );
+        let user = state.principal_to_user_mut(principal).unwrap();
+        user.principal = principal;
+    });
+}
+
+#[update]
+fn make_stalwart(user_handle: String) {
+    mutate(|state| {
+        state
+            .users
+            .values_mut()
+            .find(|user| user.name == user_handle)
+            .map(|user| {
+                user.stalwart = true;
+                user.timestamp = time() - CONFIG.min_stalwart_account_age_weeks * WEEK;
+            })
+    });
+}
+
+#[update]
+// Backup restore method.
+fn stable_mem_write(input: Vec<(u64, ByteBuf)>) {
+    use ic_cdk::stable;
+    if let Some((page, buffer)) = input.first() {
+        if buffer.is_empty() {
+            return;
+        }
+        let offset = page * BACKUP_PAGE_SIZE as u64;
+        let current_size = stable::stable_size();
+        let needed_size = ((offset + buffer.len() as u64) >> 16) + 1;
+        let delta = needed_size.saturating_sub(current_size);
+        if delta > 0 {
+            stable::stable_grow(delta).unwrap_or_else(|_| panic!("couldn't grow memory"));
+        }
+        stable::stable_write(offset, buffer);
+    }
+}
+
+#[update]
+// Backup restore method.
+fn stable_to_heap() {
+    stable_to_heap_core();
+}
+
+#[update]
+// Mint tokens to principal
+fn mint_tokens(principal: String, amount: u64) {
+    let principal = Principal::from_text(principal).unwrap();
+    let account = Account {
+        owner: principal,
+        subaccount: None,
+    };
+
+    mutate(|state| {
+        state.minting_mode = true;
+        mint(state, account, amount, "test-mint").expect("couldn't mint tokens");
+        state.minting_mode = false;
+    });
+}

@@ -1,0 +1,39 @@
+{
+    "compilerOptions": {
+        "target": "es2018",
+        "jsx": "react-jsx",
+        "outDir": "./dist/frontend",
+        "module": "esnext",
+        "allowSyntheticDefaultImports": true,
+        "esModuleInterop": true,
+        "isolatedModules": true,
+        "moduleResolution": "bundler",
+        "paths": {
+            "#markdown": ["./src/frontend/src/markdown.ts"]
+        },
+        "resolveJsonModule": true,
+        "lib": ["dom", "esnext"],
+        "types": ["node"],
+        "allowJs": false,
+        "checkJs": false,
+        "skipLibCheck": true,
+        "strict": true,
+        "noFallthroughCasesInSwitch": true,
+        "forceConsistentCasingInFileNames": true,
+        "noImplicitAny": true,
+        "noImplicitOverride": true,
+        "noImplicitReturns": true,
+        "noImplicitThis": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "removeComments": true,
+        "declaration": false,
+        "sourceMap": false,
+        "inlineSourceMap": false,
+        "inlineSources": false,
+        "emitDecoratorMetadata": false,
+        "experimentalDecorators": false
+    },
+    "include": ["src/frontend/**/*"],
+    "exclude": ["**/*.test.ts"]
+}

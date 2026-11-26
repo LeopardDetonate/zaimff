@@ -1,0 +1,28 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Various IDEs and Editors
+.vscode/
+.idea/
+**/*~
+
+# Mac OSX temporary files
+.DS_Store
+**/.DS_Store
+
+# icp-cli temporary files
+.icp/cache/
+
+# legacy dfx leftovers
+.dfx/
+
+# rust
+target/
+release-artifacts/
+
+# frontend code
+node_modules/
+dist/
+public
+
+# e2e tests
+test-results/
+playwright-report/

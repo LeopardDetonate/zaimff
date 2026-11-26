@@ -1,0 +1,37 @@
+{
+    "name": "TAGGR",
+    "short_name": "TAGGR",
+    "description": "Decentralised social network on the Internet Computer",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#111111",
+    "theme_color": "#111111",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "https://6qfxa-ryaaa-aaaai-qbhsq-cai.raw.ic0.app/_/raw/apple-touch-icon.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "https://6qfxa-ryaaa-aaaai-qbhsq-cai.raw.ic0.app/_/raw/logo-32x32.svg",
+            "sizes": "32x32",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        },
+        {
+            "src": "/favicon.ico",
+            "sizes": "32x32",
+            "type": "image/x-icon"
+        }
+    ],
+    "categories": ["social", "news"],
+    "screenshots": [
+        {
+            "src": "https://6qfxa-ryaaa-aaaai-qbhsq-cai.raw.ic0.app/_/raw/social-image.webp",
+            "sizes": "600x314",
+            "type": "image/webp"
+        }
+    ]
+}
